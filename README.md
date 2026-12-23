@@ -1,5 +1,7 @@
 # Developer Lab
 
+<img src="https://raw.githubusercontent.com/W0lfhardt/w0lfhardt/main/assets/portfolio-lab.jpg" width="600" alt="Software engineering laboratory" />
+
 A personal software development lab: small, focused exercises with a clear scope, executable examples and regression checks.
 
 | Exercise | Focus | Status |
