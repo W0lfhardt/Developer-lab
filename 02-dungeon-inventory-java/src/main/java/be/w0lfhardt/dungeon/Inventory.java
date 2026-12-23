@@ -3,6 +3,11 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Predicate;
 
+/**
+ * In-memory inventory aggregate enforcing carrying capacity and stack identity.
+ * Mutations validate all invariants before updating the collection.
+ * The exercise is single-threaded; callers must synchronize concurrent access.
+ */
 public final class Inventory {
     public enum Category { WEAPON, ARMOR, CONSUMABLE, MATERIAL, QUEST }
     public record Item(String id, String name, Category category, BigDecimal weight, BigDecimal value, boolean stackable) {
@@ -26,6 +31,10 @@ public final class Inventory {
         if (n == null || n.signum() < 0) throw new IllegalArgumentException("Value must be non-negative.");
         return n.stripTrailingZeros();
     }
+    /**
+     * Adds units atomically from the caller's perspective: overflow, conflicting IDs,
+     * non-stackable quantities or excess weight leave the inventory unchanged.
+     */
     public void add(Item item, int quantity) {
         Objects.requireNonNull(item);
         if (quantity <= 0) throw new IllegalArgumentException("Quantity must be positive.");
@@ -45,6 +54,7 @@ public final class Inventory {
         if(remaining==0) stacks.remove(id); else stacks.put(id,new Stack(existing.item(),remaining));
     }
     public boolean contains(String id) { return stacks.containsKey(id); }
+    /** Immutable snapshot of the current stacks; subsequent mutations cannot change it. */
     public List<Stack> contents() { return List.copyOf(stacks.values()); }
     public BigDecimal totalWeight() { return stacks.values().stream().map(Stack::weight).reduce(BigDecimal.ZERO,BigDecimal::add); }
     public BigDecimal totalValue() { return stacks.values().stream().map(Stack::value).reduce(BigDecimal.ZERO,BigDecimal::add); }

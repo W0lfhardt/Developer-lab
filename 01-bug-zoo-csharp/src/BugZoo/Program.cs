@@ -59,7 +59,7 @@ static void ListAnimals(ZooService zoo)
 {
     IReadOnlyList<ZooService.AnimalSnapshot> animals = zoo.GetAllAnimals();
 
-    foreach (ZooService.AnimalSnapshot  animal in animals)
+    foreach (ZooService.AnimalSnapshot animal in animals)
     {
         PrintAnimalSnapshot(animal);
     }

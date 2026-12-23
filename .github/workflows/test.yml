@@ -1,5 +1,8 @@
 name: Tests
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -12,7 +15,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet test 01-bug-zoo-csharp/BugZoo.slnx
+      - run: dotnet restore 01-bug-zoo-csharp/BugZoo.slnx -warnaserror:NU1901,NU1902,NU1903,NU1904
+      - run: dotnet format whitespace 01-bug-zoo-csharp/BugZoo.slnx --verify-no-changes --no-restore
+      - run: dotnet test 01-bug-zoo-csharp/BugZoo.slnx --no-restore --collect:"XPlat Code Coverage" --results-directory TestResults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bug-zoo-coverage
+          path: TestResults/**/coverage.cobertura.xml
   dungeon-inventory:
     runs-on: ubuntu-latest
     steps:
@@ -24,3 +34,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: bash 02-dungeon-inventory-java/test.sh
+      - working-directory: 02-dungeon-inventory-java
+        run: bash mvnw -B --no-transfer-progress verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dungeon-coverage
+          path: 02-dungeon-inventory-java/target/site/jacoco/

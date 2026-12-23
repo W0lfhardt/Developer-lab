@@ -41,12 +41,12 @@ public class AnimalTests
     public void MoveToEnclosure_WithInvalidEnclosureNumber_ThrowsAndKeepsCurrentEnclosure()
     {
         Animal animal = new Animal(1, "Nala", "Lion", 3, 3.5m, 3);
-        int  invalidEnclosureNumber = 0;
+        int invalidEnclosureNumber = 0;
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             animal.MoveToEnclosure(invalidEnclosureNumber));
         Assert.Equal(3, animal.EnclosureNumber);
     }
-    
+
     [Theory]
     [InlineData(0)]
     [InlineData(-5)]
@@ -73,7 +73,7 @@ public class AnimalTests
         Assert.Throws<ArgumentException>(() =>
             new Animal(1, invalidName, "Lion", 3, 6.5m, 3));
     }
-    
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
