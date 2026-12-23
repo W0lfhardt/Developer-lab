@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p build/main
+javac --release 21 -d build/main $(find src/main/java -name '*.java')
+java -cp build/main be.w0lfhardt.dungeon.Demo
