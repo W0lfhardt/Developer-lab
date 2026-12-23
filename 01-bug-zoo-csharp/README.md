@@ -118,3 +118,10 @@ See [`EXERCISE.md`](./EXERCISE.md) for the original brief.
 The final test suite contains 26 automated tests covering domain validation, service behaviour, business invariants, collection integrity and regression scenarios.
 
 ![BugZoo test suite passing](docs/images/tests-passing.png)
+## Engineering checks
+
+`dotnet format whitespace BugZoo.slnx --verify-no-changes` checks formatting.
+`dotnet test BugZoo.slnx --collect:"XPlat Code Coverage"` runs regression tests
+with a Cobertura coverage report. CI checks NuGet advisories and archives coverage.
+The original repair authorship is preserved; the added quality tooling,
+formatting and documentation were AI-assisted.

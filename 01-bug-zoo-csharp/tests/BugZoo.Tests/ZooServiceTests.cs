@@ -34,7 +34,7 @@ public class ZooServiceTests
         Assert.Equal(2, animal.Id);
         Assert.Equal("Kito", animal.Name);
     }
-    
+
     [Fact]
     public void FindById_WithIncorrectId_ThrowsKeyNotFoundException()
     {
@@ -56,7 +56,7 @@ public class ZooServiceTests
         ZooService.AnimalSnapshot animal = Assert.Single(animals);
         Assert.Equal("Nala", animal.Name);
     }
-    
+
     [Fact]
     public void SearchBySpecies_WithUnknownSpecies_ReturnsEmptyCollection()
     {
@@ -64,7 +64,7 @@ public class ZooServiceTests
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3),
             new Animal(2, "Kito", "Giraffe", 5, 12.75m, 1)
         ]);
-        
+
         IEnumerable<ZooService.AnimalSnapshot> animals = zoo.SearchBySpecies("Tiger");
         Assert.Empty(animals);
     }
@@ -83,7 +83,7 @@ public class ZooServiceTests
         Assert.Single(animals);
         Assert.Equal("Nala", animals[0].Name);
     }
-    
+
     [Fact]
     public void AddAnimal_WithUniqueId_AddsAnimal()
     {
@@ -91,23 +91,23 @@ public class ZooServiceTests
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3)
         ]);
         zoo.AddAnimal(new Animal(2, "Kito", "Giraffe", 5, 12.75m, 1));
-        
+
         IReadOnlyList<ZooService.AnimalSnapshot> animals = zoo.GetAllAnimals();
         Assert.Equal(2, animals.Count);
-        
+
         ZooService.AnimalSnapshot addedAnimal = zoo.FindById(2);
         Assert.Equal("Kito", addedAnimal.Name);
     }
-    
+
     [Fact]
     public void MoveAnimal_WithValidEnclosureNumber_UpdatesAnimalEnclosure()
     {
         ZooService zoo = new([
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3)
         ]);
-        
+
         zoo.MoveAnimal(1, 7);
-        
+
         ZooService.AnimalSnapshot animal = zoo.FindById(1);
         Assert.Equal(7, animal.EnclosureNumber);
     }
@@ -118,14 +118,14 @@ public class ZooServiceTests
         ZooService zoo = new([
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3)
         ]);
-        
-        Assert.Throws<KeyNotFoundException>(() => 
+
+        Assert.Throws<KeyNotFoundException>(() =>
             zoo.MoveAnimal(99, 7));
-        
+
         ZooService.AnimalSnapshot animal = zoo.FindById(1);
         Assert.Equal(3, animal.EnclosureNumber);
     }
-    
+
     [Fact]
     public void CalculateTotalDailyFood_WithTwoAnimals_ReturnsSumOfDailyFood()
     {
@@ -133,7 +133,7 @@ public class ZooServiceTests
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3),
             new Animal(2, "Kito", "Giraffe", 5, 12.75m, 1)
         ]);
-        
+
         decimal totalDailyFood = zoo.CalculateTotalDailyFood();
         Assert.Equal(19.25m, totalDailyFood);
     }
@@ -145,9 +145,9 @@ public class ZooServiceTests
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3),
             new Animal(2, "Kito", "Giraffe", 5, 12.75m, 1)
         ]);
-        
+
         IReadOnlyList<string> report = zoo.GenerateFeedingReport();
-        
+
         Assert.Equal(2, report.Count);
         Assert.StartsWith("Enclosure 1:", report[0]);
         Assert.StartsWith("Enclosure 3:", report[1]);
@@ -160,10 +160,10 @@ public class ZooServiceTests
             new Animal(1, "Nala", "Lion", 8, 6.5m, 3),
             new Animal(2, "Kito", "Giraffe", 5, 12.75m, 1)
         ]);
-        
+
         zoo.GenerateFeedingReport();
         IReadOnlyList<ZooService.AnimalSnapshot> animals = zoo.GetAllAnimals();
-        Assert.Equal(1,animals[0].Id);
-        Assert.Equal(2,animals[1].Id);
+        Assert.Equal(1, animals[0].Id);
+        Assert.Equal(2, animals[1].Id);
     }
 }

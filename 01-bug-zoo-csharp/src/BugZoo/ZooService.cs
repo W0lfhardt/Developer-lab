@@ -1,5 +1,6 @@
 namespace BugZoo;
 
+/// <summary>Maintains zoo invariants and exposes immutable animal snapshots.</summary>
 public class ZooService
 {
     private readonly List<Animal> _animals;
@@ -13,7 +14,7 @@ public class ZooService
             AddAnimal(animal);
         }
     }
-    
+
     public sealed record AnimalSnapshot(
         int Id,
         string Name,
@@ -21,7 +22,8 @@ public class ZooService
         int Age,
         decimal DailyFoodKg,
         int EnclosureNumber);
-    
+
+    /// <summary>Copies domain entities so callers cannot mutate the internal collection.</summary>
     public IReadOnlyList<AnimalSnapshot> GetAllAnimals() => _animals
         .Select(animal => new AnimalSnapshot(
             animal.Id,
@@ -32,7 +34,7 @@ public class ZooService
             animal.EnclosureNumber))
         .ToList()
         .AsReadOnly();
-    
+
     public AnimalSnapshot FindById(int animalId)
     {
         Animal animal = FindEntityById(animalId);
@@ -54,7 +56,7 @@ public class ZooService
 
     public IEnumerable<AnimalSnapshot> SearchBySpecies(string species)
     {
-        return GetAllAnimals().Where(animal => string.Equals(animal.Species, species, StringComparison.OrdinalIgnoreCase)); 
+        return GetAllAnimals().Where(animal => string.Equals(animal.Species, species, StringComparison.OrdinalIgnoreCase));
     }
 
     public void AddAnimal(Animal animal)
@@ -67,7 +69,7 @@ public class ZooService
         _animals.Add(animal);
     }
 
-    
+
     public void MoveAnimal(int animalId, int newEnclosureNumber)
     {
         Animal animal = FindEntityById(animalId);
@@ -82,7 +84,7 @@ public class ZooService
     public IReadOnlyList<string> GenerateFeedingReport()
     {
         IEnumerable<Animal> animalsByEnclosure = _animals.OrderBy(animal => animal.EnclosureNumber);
-        
+
         List<string> lines = [];
         foreach (Animal animal in animalsByEnclosure)
         {
